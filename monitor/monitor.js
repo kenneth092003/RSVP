@@ -73,7 +73,16 @@ loginForm.addEventListener("submit", async event => {
   try {
     await signInWithEmailAndPassword(auth, $("admin-email").value.trim(), $("admin-password").value);
   } catch (error) {
-    loginStatus.textContent = "Sign-in failed. Check the email and password.";
+    console.error("Monitor sign-in failed", error);
+    const messages = {
+      "auth/unauthorized-domain": "This Vercel domain is not authorized in Firebase Authentication. Add rsvp-navy-nine.vercel.app under Authentication → Settings → Authorized domains.",
+      "auth/invalid-credential": "The email or password is incorrect. If you changed the password, use the new one.",
+      "auth/invalid-email": "Check the email address and try again.",
+      "auth/user-disabled": "This Firebase Authentication account is disabled.",
+      "auth/too-many-requests": "Too many sign-in attempts. Wait a bit, then try again.",
+      "auth/network-request-failed": "Network error. Check your connection and try again."
+    };
+    loginStatus.textContent = messages[error.code] || `Sign-in failed (${error.code || "unknown error"}). Check the Firebase Authentication account and try again.`;
   } finally {
     button.disabled = false;
   }
