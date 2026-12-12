@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rsvps/{rsvpId} {
+      function isAdmin() {
+        return request.auth != null
+          && request.auth.token.email == "ferlyn@gmail.com";
+      }
+
+      function validGuestRsvp() {
+        let data = request.resource.data;
+        return data.keys().hasAll([
+            "name", "email", "attending", "no_plus_one", "message", "createdAt"
+          ])
+          && data.keys().hasOnly([
+            "name", "email", "attending", "no_plus_one", "message", "createdAt"
+          ])
+          && data.name is string
+          && data.name.size() >= 2
+          && data.name.size() <= 120
+          && data.email is string
+          && data.email.size() <= 254
+          && data.attending in ["Joyfully accepts", "Regretfully declines"]
+          && data.no_plus_one == true
+          && data.message is string
+          && data.message.size() <= 1000
+          && data.createdAt == request.time;
+      }
+
+      allow create: if validGuestRsvp();
+      allow get, list: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}
