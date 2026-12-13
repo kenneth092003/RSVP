@@ -78,9 +78,9 @@ html,body{height:100%;margin:0;background:var(--paper);font-family:"Cormorant Ga
 @keyframes seal-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}35%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.16)}}
 @keyframes logo-arrive{to{opacity:1;transform:scale(1)}}
 .invite{position:absolute;isolation:isolate;z-index:2;inset:0;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior-y:contain;opacity:0;visibility:hidden;transition:opacity 1.2s;text-align:center;padding:0;background:#35000f}
-.invite-slide{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#fbf8f2}
+.invite-slide{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#f8eee8}
 .invite-slide>.slide-wallpaper{display:none}
-.invite-full-image{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;margin:0}
+.invite-full-image{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center;margin:0}
 .countdown-page{position:relative;isolation:isolate;z-index:1;height:100vh;height:100svh;min-height:560px;display:grid;place-items:center;padding:clamp(18px,5vw,42px);overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#35000f}
 .countdown-wallpaper{position:absolute;z-index:-1;inset:-6px;background:url("images/wallpaper.jpeg") center/cover no-repeat;filter:blur(2px);opacity:.75;transform:scale(1.015);pointer-events:none}
 .countdown-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,460px);min-height:min(520px,84svh);padding:clamp(28px,7vw,54px) clamp(18px,5vw,36px);overflow:hidden;text-align:center;color:#fff8ee;background:linear-gradient(145deg,#8b1732aa 0%,#720a22b8 45%,#4c0619cc 100%),url("images/envelopedwallpaper.jpeg") center/cover no-repeat;border:1px solid #d6b46f;box-shadow:0 22px 56px #49061535,inset 0 0 0 7px #d2b46b22,inset 0 0 48px #20000c55}
