@@ -187,6 +187,9 @@ html,body{height:100%;margin:0;background:var(--paper);font-family:"Cormorant Ga
 </style>
 </head>
 <body>
+<audio id="bg-music" loop preload="auto" autoplay aria-label="Wedding background music">
+  <source src="images/vidssave.com Gilberto Santa Rosa - Un Amor Para La Historia (Karaoke) 48KBPS.mp3" type="audio/mpeg">
+</audio>
 <div class="stage" id="stage">
   <div class="intro">
     <div class="art" id="art" role="button" tabindex="0" aria-label="Tap or scroll to open the burgundy envelope">
@@ -247,6 +250,16 @@ html,body{height:100%;margin:0;background:var(--paper);font-family:"Cormorant Ga
 <script>
 const $ = id => document.getElementById(id);
 const stage = $("stage"), intro = document.querySelector(".intro"), art = $("art"), invite = $("invite");
+const bgMusic = $("bg-music");
+bgMusic.volume = 0.32;
+let musicStarted = false;
+function startBackgroundMusic() {
+  if (musicStarted) return;
+  const playback = bgMusic.play();
+  if (playback) playback.then(() => { musicStarted = true; }).catch(() => {});
+  else musicStarted = true;
+}
+startBackgroundMusic();
 const roseLayer = $("rose-layer");
 for (let i = 0; i < 14; i++) {
   const petal = document.createElement("span");
@@ -321,6 +334,7 @@ function revealInvitation() {
   }, reducedMotion ? 0 : 1200);
 }
 function openEnvelope() {
+  startBackgroundMusic();
   if (busy) return;
   busy = true;
   stage.classList.add("go");
